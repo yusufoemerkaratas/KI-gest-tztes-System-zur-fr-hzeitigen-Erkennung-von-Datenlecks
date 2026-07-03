@@ -21,7 +21,7 @@ forums:
   # ------------------------------------------------------------------
   - id: ransomhouse
     name: "RansomHouse"
-    enabled: true
+    enabled: false
     type: spa
     base_url: "http://zohlm7ahjwegcedoz7lrdrti7bvpofymcayotp744qhx6gjmxbuo2yid.onion"
 
@@ -29,7 +29,22 @@ forums:
       type: none
 
     account_generation:
-      enabled: false
+      enabled: true
+      register_url: "/register"
+      register_method: POST
+      fields:
+        username: "{generated_username}"
+        password: "{generated_password}"
+        email: "{generated_email}"
+        agree_tos: "1"
+      # Math CAPTCHA — common in Russian forums
+      captcha: math
+      captcha_config:
+        ollama_model: "qwen3-vl:32b"
+        field_name: "captcha_answer"
+        expression_selector: ".captcha-math"
+        moondream_fallback: true        # Enable Moondream 2 VLM fallback
+      credentials_file: "accounts/xss_forum.json"
 
     sections:
       - name: "Victims"
@@ -67,7 +82,7 @@ forums:
   # ------------------------------------------------------------------
   - id: breachforums
     name: "BreachForums"
-    enabled: false  # .onion address unreachable
+    enabled: false
     base_url: "http://breachforums3bc7dsc3wfp34dzjzlecsogfstfytndkpjqmam45gb5jyd.onion"
     clearnet_url: "https://breachforums.st"
 
@@ -151,7 +166,7 @@ forums:
 
   - id: xss_forum
     name: "XSS.is"
-    enabled: false  # .onion address unreachable
+    enabled: false
     base_url: "http://xssforumv3isucukbxhdhwz67hoa5e2voakcfkuieq4ch257vsburuid.onion"
     clearnet_url: "https://xss.is"
 
@@ -231,7 +246,7 @@ forums:
 
   - id: e2e_test_site
     name: "End-to-End AI and Tor Test"
-    enabled: true
+    enabled: false
     type: spa  # Use Playwright
     base_url: "https://the-internet.herokuapp.com/login"
     auth:

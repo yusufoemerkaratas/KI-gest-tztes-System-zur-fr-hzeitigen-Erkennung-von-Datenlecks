@@ -1,6 +1,7 @@
 import hashlib
 import json
 import logging
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +15,7 @@ from tor_manager import TorManager
 logger = logging.getLogger(__name__)
 
 _CONFIG_PATH  = Path(__file__).parent / "config" / "ransomware_sites.yaml"
+_DELTA_CONFIG_PATH = Path(__file__).parent / "config" / "ransomware_sites_ransomlook_delta.yaml"
 _STORAGE_ROOT = Path(__file__).parent / "raw_storage"
 _HASH_INDEX   = _STORAGE_ROOT / "ransomware_sites_hashes.json"
 _SOURCE_ID    = "ransomware_sites"
@@ -39,6 +41,71 @@ def _save_doc(doc: dict) -> None:
     fname = f"{doc['content_hash'][:16]}_{int(time.time())}.json"
     with open(out / fname, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
+
+
+def _slug_key(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", str(value or "").strip().lower()).strip("_")
+
+
+def _group_keys(group: dict) -> set:
+    return {
+        key for key in (
+            _slug_key(group.get("id")),
+            _slug_key(group.get("name")),
+        )
+        if key
+    }
+
+
+def _load_config_file(path: Path) -> dict:
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def _merge_locations(base_locations: list, extra_locations: list) -> list:
+    seen_urls = {loc.get("url") for loc in base_locations if loc.get("url")}
+    merged = list(base_locations)
+    for loc in extra_locations:
+        url = loc.get("url")
+        if not url or url in seen_urls:
+            continue
+        merged.append(loc)
+        seen_urls.add(url)
+    return merged
+
+
+def _load_ransomware_config() -> dict:
+    config = _load_config_file(_CONFIG_PATH)
+    groups = config.get("groups", [])
+
+    if not _DELTA_CONFIG_PATH.exists():
+        return config
+
+    delta = _load_config_file(_DELTA_CONFIG_PATH)
+    groups_by_key = {}
+    for group in groups:
+        for key in _group_keys(group):
+            groups_by_key[key] = group
+
+    for extra_group in delta.get("groups", []):
+        keys = _group_keys(extra_group)
+        existing = next((groups_by_key[key] for key in keys if key in groups_by_key), None)
+        if existing is None:
+            groups.append(extra_group)
+            for key in keys:
+                groups_by_key[key] = extra_group
+            continue
+
+        existing["locations"] = _merge_locations(
+            existing.get("locations", []),
+            extra_group.get("locations", []),
+        )
+        existing["enabled"] = bool(existing.get("enabled")) or bool(extra_group.get("enabled"))
+        for key in keys:
+            groups_by_key[key] = existing
+
+    config["groups"] = groups
+    return config
 
 
 class RansomwareCollector:
@@ -93,8 +160,7 @@ class RansomwareCollector:
             return {"forum_id": _SOURCE_ID, "found": 0, "new": 0}
 
         try:
-            with open(_CONFIG_PATH, "r", encoding="utf-8") as f:
-                config = yaml.safe_load(f)
+            config = _load_ransomware_config()
         except Exception as e:
             logger.error(f"[ransomware_sites] Error parsing YAML: {e}")
             return {"forum_id": _SOURCE_ID, "found": 0, "new": 0}
