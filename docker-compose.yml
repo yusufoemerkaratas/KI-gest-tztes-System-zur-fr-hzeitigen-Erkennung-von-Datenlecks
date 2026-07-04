@@ -34,20 +34,20 @@ services:
     command: sh -c "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
 
   frontend:
-    build: ./frontend
+    build: ./frontend-v2
     container_name: datenleck_frontend
     restart: always
     depends_on:
       - backend
     ports:
-      - "62000:5173"
+      - "62000:62000"
     environment:
       VITE_API_PROXY_TARGET: http://backend:8000
     volumes:
-      - ./frontend:/app
-      - /app/node_modules
+      - ./frontend-v2:/app
+      - frontend_v2_node_modules:/app/node_modules
     working_dir: /app
-    command: npm run dev -- --host 0.0.0.0 --port 5173
+    command: npm run dev -- --host 0.0.0.0 --port 62000
 
   tor:
     build: ./tor
@@ -100,3 +100,4 @@ volumes:
   collector_processed:
   collector_failed:
   huggingface_cache:    # Moondream model cache (persisted across restarts)
+  frontend_v2_node_modules:
