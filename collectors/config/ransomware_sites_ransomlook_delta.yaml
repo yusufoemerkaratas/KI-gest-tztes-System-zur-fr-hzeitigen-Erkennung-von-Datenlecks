@@ -1,0 +1,884 @@
+# collectors/config/ransomware_sites_ransomlook_delta.yaml
+#
+# Additional ransomware group URLs discovered from RansomLook /urls.
+# Generated on 2026-06-29 from:
+# http://ransomlookumjrc6erzqn467lkcu2t5h4enjzfigvsxrrktxicysi2yd.onion/urls
+#
+# This file is merged with ransomware_sites.yaml by ransomware_collector.py.
+
+groups:
+  # ------------------------------------------------------------------
+  - id: 0day
+    name: "0day"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://odaygplp3zhyx7zl45egetl6dzc4reduisnoyym34rjdmaryfaz5doqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "77%"
+
+  # ------------------------------------------------------------------
+  - id: anubis
+    name: "Anubis"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://anubisyfkh5rixydjpoo3jqucauajz2juybrbtuglcppjj2y3eg3y6ad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: aurora
+    name: "Aurora"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://pavregldzg2ypbd3gxbil2suxfok7ykmcknwhkli24anpks6lndymyyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "https://exposedrecords.io"
+        available: false
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: black_x
+    name: "Black X"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://blackxppq2jvqyg4slyg3sbszv7ib2avaaycvhff5qipgdoepqi57xyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "83%"
+
+  # ------------------------------------------------------------------
+  - id: blackbasta
+    name: "Blackbasta"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://bpeln2aqs66qqfuex2cvcyjiy5ggcwbyh5nbmxzxt6daamkmpmufv4qd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: booba_team
+    name: "Booba Team"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://7t3zi3e7ki6iseun77ofqtr6wmbpgnpc2ada6gstcxp54lw6q2zb7jad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://7t3zi3e7ki6iseun77ofqtr6wmbpgnpc2ada6gstcxp54lw6q2zb7jad.onion/leaks"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://eazk7las3xsvsyxgww3jgzammqjevso2ydnmlopdhl3u2muyrmmilrqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: brain_cipher
+    name: "Brain Cipher"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://x3nb7qcygpem2j5xzstyzdtgzofzkwkx4eko3ug4r73i6uhcgvyffjyd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: chaos
+    name: "Chaos"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://cdgi6zjox6zr5epk7k5rg673qduxy7dlkk7ws3n4vusspr5bmhx24aqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-16"
+        uptime_30d: "53%"
+
+  # ------------------------------------------------------------------
+  - id: deadlock
+    name: "Deadlock"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "https://deadlock.liveblog365.com"
+        available: true
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: dragonforce
+    name: "Dragonforce"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://dragongo.org"
+        available: false
+        last_scrape: "2025-11-14"
+        uptime_30d: "0%"
+      - url: "http://dragongoztkdfmnd7jkchznd3fvkpdmeh4vhbt6p3usrlsoy5dw2bhyd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: fulcrumsec
+    name: "Fulcrumsec"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://fulcrumsec.vg"
+        available: true
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: hyflock
+    name: "Hyflock"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://e5hdifgit6ua7k4ggmltume7kbyryksdnlrkc55we33fnshgxfeqgsyd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-04-07"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: interlock
+    name: "Interlock"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://2aeo5xsw4bpus2k7nkbb3hbcq6omha55nf6b7t4ee2e72rawl7zs6tyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://3co4y4cmh7c2wxuo5q3df3pzstqe3p4d6dbgiku6ulbsvjjqvtnrmpad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://3cpc3v57l7rstjtaelxgnlrzsolz7pd6ltsygjo2tjuonxteyaba2pid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://3iw4b5sjfvttxp4m23vouzirdjfcnteztz6louulc7qzzzmxdevlarad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://3xv4xxg2ljqvj3wcyzogktfmdusvusqdkapi476k3prt2q7basoejjid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://4lippfsmsdhcv5z7w57gpimjaxbbrvd6rlsebaxn44mwwd7ck2vik3yd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://6cc3dxzg7x6cdev6pqhguslywzwy736fqd5cvuofpvkbnixcnt6vv3id.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://6dzghkscfds7uege2auedn7chtni7c3op6mlwfxeufzph7yebudeyxqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://7y5shgihgmnmdw2w775ql4ehjou7ohcvodpqftvv7njbw7gquzzgypad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://aclcin5dix2zxnravkhxmdn65z72s6fuz7kvfunvvzbk2vhcusbc4iqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://adx22qbq6sqqtxhhkan2ohzvf7xzrqhqxmgqxnrr2qgzdmntmw2turqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://awlcpawkphkrrhg6jhwoz5nnrhzz5kfwq2tuzmteyrosgfcpbkisarqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://b52ol5cbixgaqqfk5omdh7lol6spbtjujk7wmeqvqn6hqgxgg57hbayd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://bmec5qflyyin4jj4zd4mjsvad7jmnba7bogku47bdzipyn2ixbc6qbqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://c2aekaij2khpuwifyeozvopddroh6odjnpu76i7vofb3reav6cqnyead.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://ccnneb7ydlbepaxzeqpztmtu74lklmwhcayo3wf4wlgexz7hfkmdplqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://cw3vtldn5uyvnxsqxyw4yp26di2stbjtaefdamogxj6shll5qhywhayd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://dpzt5br7627qhzh2uumvgawf22nwdc2bqxzwwmxo44qsl6k4bqylgcyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://e7uwqmk5zxn7nbi2nidna4zxq5gbzrr3dlijo52gqawstm4uo2ry5qyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://efs3fkrjyvqsk7nugzteelo5i5jxoch5ziqhf37dzmmlmzzlymhawmid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://ex55if4jgsdyi6do4gtyzpishq2tvwatjrhoclqcihxcsipam3uxrryd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://ixybueqla5otlp5qfud5bcri2qoyxxhujwtrae5dkxnuo2eof3oliiyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://jkuznpm776w65vltha2khrr46rogu7a35ervkatn53ia46ao6bnsttid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://jmpskyo5updruqhmzonlkgwylzzkjm6vc3275fqwvskm5ky4rsdrwkad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://k6aw4if6phmqcdp5wzfdjfb3plmybzpkcssmgvv5nltv23tndvh4ewid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lt3zyc6nxy5lstx4ug3h6p5nisme2pizl2trdrfgvjjfu3qiebie67id.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://moyaddrnerilo5hij4ipmawoueewraqqvohpxjhqa6pxc4xrinqvjtad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://nh2kwgilfzi5mngiiqtcuoueh2oy4dkjq5cnfnjymueoj654fi7qtpid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://pal3f65j4qj7b2hz2mlmimu4vhl4wz7sfdlvp3g2ry3qwk5nc6pbakid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://pcixe2pw5ho6qpkjwbrsscvdcpzfj7vt3stvyde5ii5wdlqgvtyr4vad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://q5st6sooi4b6puqs7bahmqmep3ct4o3tei5eqwoo7sos46gqzqmdrmqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://qd64buovx475ebnhgzfxkrw6acdjyh6xvcjrzs6dolm6vyrfrugjeeid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://qh3dfeepsedjcointe2p3wmfrm7rvmpkc5cske726r5hzwm7g2daxzad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://stqeg2wjdbt55cb2iwppgvxw4zzjht65ebh5o5jxg6j4d5cojh6ofayd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "71%"
+      - url: "http://zouuiplz37jxpu75gjdh73rlrgfsspjmq6s5366r3lw3s2re64wlaiyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://ujsgp44cddhfqhd332kbhe5g25ydsffdws7znd2kzub57qje6puxtaad.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "57%"
+
+  # ------------------------------------------------------------------
+  - id: lapsus
+    name: "Lapsus$"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "https://lapsus.bz"
+        available: true
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: lockbit3
+    name: "Lockbit3"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://lockbitsptqsmaf56cmo7bieqwh5htlsfkodpahsaurxlquoz67zwrad.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-09-03"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: lockbit4
+    name: "Lockbit4"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://lockbitapo3wkqddx2ka7t45hejurybzzjpos4cpeliudgv35kkizrid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lockbitapiahy43zttdhslabjvx4q6k24xx7r33qtcvwqehmnnqxy3yd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-11-21"
+        uptime_30d: "0%"
+      - url: "http://lockbitapp24bvbi43n3qmtfcasf2veaeagjxatgbwtxnsh5w32mljad.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-12-13"
+        uptime_30d: "0%"
+      - url: "http://lockbitapyum2wks2lbcnrovcgxj7ne3ua7hhcmshh3s3ajtpookohqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-06-03"
+        uptime_30d: "0%"
+      - url: "http://lockbitapyx2kr5b7ma7qn6ziwqgbrij2czhcbojuxmgnwpkgv2yx2yd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-12-12"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: lockbit5
+    name: "Lockbit5"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://lockbitfbinpwhbyomxkiqtwhwiyetrbkb4hnqmshaonqxmsrqwg7yad.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: lynx
+    name: "Lynx"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://lynx25vsi4cxesh44chevu2qyguqcx4zrjsjd77cjrmbgn75xkv626yd.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynx2m7xz73zpmlm5nddbokk6a55fh2nzjq2r5nk2hbdbk74iddqfiqd.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxbk3nzrnph5z5tilsn3twfcgltqynaofuxgb5yt43vdu266z3vvyd.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "90%"
+      - url: "http://lynxcwuhva6qzlnj3m3qrcl6bgvnxpixg5vsikf53vutdf3ijuv2pxyd.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxdehvlvrrtnhtpuy6bhrxffzvl5j7y7p3zl553slzq44lcb2jzkyd.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "93%"
+      - url: "http://lynxhwtifuwxs2zejofpagvzxf7p2l3nhdi3zlrap3y2wsn5hqyfeuid.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "93%"
+      - url: "http://lynxikczcyposxfz5a7hxbqxilsrtx7zdzwmhk5wcb5qoatbv2suizid.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxjamasdeyeeiusfgfipfivewc3l3u34hyiiguhdyj776mh535l4ad.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxk7rmhe7luff3ed7chlziwrju34pzc5hm452xhryeaeulc3wxc3ad.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxoifh5boac42m6xdoak6ne7q53sz7kgaaze7ush72uuetbnjg2oqd.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "97%"
+      - url: "http://lynxroggpujfxy7xnlrz3yknphqgk4k5dy4rhaldgz2hpxyyy3ncuvad.onion/login"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxad2seqpyu52lr5v7il4idasv23535a46s4bj65b3v7t5y6u5daqd.onion/login"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "97%"
+      - url: "http://lynxaeddweqscykez5rknrug6ui5znq4yoxof5qnusiatiyuqqlwhead.onion/login"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://lynxcyys7c2np3b3er2wo6sufwoonmh6i3nykv53pst336c3ml4ycjqd.onion/login"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-28"
+        uptime_30d: "87%"
+
+  # ------------------------------------------------------------------
+  - id: mamona
+    name: "Mamona"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://185.158.113.114:5000/admin/login"
+        available: false
+        last_scrape: "2025-03-19"
+        uptime_30d: "0%"
+      - url: "http://185.158.113.114:5000/affiliate/login"
+        available: false
+        last_scrape: "2025-03-19"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: nova
+    name: "Nova"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://novamojnnc7n7brrnflr7evyrho2e5ynskicrjxuvhn5r6jjlxyjj4ad.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-11-08"
+        uptime_30d: "0%"
+      - url: "http://novazzitmugtbjwuttc5hhsemkmvwh3iyt27oeeunu5mkw62qpfeykid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-07-11"
+        uptime_30d: "0%"
+      - url: "https://nova25eabfdep76t52dt34n2qdrhrn7vxuaeitcy5x2ovxnut767bwid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "https://nova5cr2op6uo73korzmzkvil2btj3erjaujwtbbvtpko3yx7ivq3myd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "https://novazzitmugtbjwuttc5hhsemkmvwh3iyt27oeeunu5mkw62qpfeykid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "https://npnlc7i2mxnngj6angcj5pwesbaapksstqqez2qmtgmimezcpo4haryd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "https://raaskpzmkcoraswmzotjkzplq3aw6mcbogvd5uzbgsnhqb7az3ax2qid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: pear
+    name: "Pear"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://5qynbyjl4u6vbtnmpokslaxaknyicdvty7vn2qgxmaty3lb7wwxpkbid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://diyr2bnty7iktyxfd4kz65uigcfappjvux73dpgkkeocp3fmlgnuzyyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://e7a6zgqfijn2ko6lzkz53tysjpnf22fxj4h2f3saufrmsts5pbul5eid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://m3wwhkus4dxbnxbtihexlyd2cv63qrvex6jiebc4vqe22kg2z3udebid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://xsomiaq5awxh3zkzn334s3dgwuvngy6z2to7265exgovnkwk66hjypid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: play
+    name: "Play"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://75tkvxemb6zpyk3fbl3mwm32jklc2sdjacb3kazrioamopbfn2w2z5qd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-05-09"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: prinz_eugen
+    name: "Prinz Eugen"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://prinzfkbjiazbrur4mjje6mntjc4vydx3iatkkzycufoylqcoo4y7pqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://prinzkpn6d3itrgcytmsmlcpt5mgwn3ihpck2hsed5cezlbtbi3wklid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: qilin
+    name: "Qilin"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://ji57fr53anp7wb44tbbnp72qcgbhqywy4jmbncawdcrejj5amuvh3zqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-08-12"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: ralord
+    name: "Ralord"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://novazzitmugtbjwuttc5hhsemkmvwh3iyt27oeeunu5mkw62qpfeykid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-07-11"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: ransomhouse
+    name: "Ransomhouse"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://da763kyxwe3mf67gui5tb5igvpnt4w6cps5svrw2wkizyrzqgamdxtid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://djgo53imoatb7pnuxfqbzyztlvs6c7ukxsisqmoe3akgsnm4wpftj7qd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "86%"
+      - url: "http://ec6vufhtlxgi3anptyflknb4kpylrooxgxfxpt4ybeklxvhjyzo5hiid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://tpo4hhd2vlagaekjrahueakxvmjikfrxrxjev43cnp5gb4ljq67s5did.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://ukdtdlnhqd5s2vjf37ppentd665fziy6hx7vo2teprwkankxnncurbqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://vc6vhxxlg2tzyjr7zxh5trlpg5wwdmmk4olju3pwwwxkhc37xepjcjid.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://vnlavzuaid5livo7pvoi4vrzumxdjij36j2g42y4scawz5uu7rvbb4id.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://zq66s26zmbealswy3q3rffiu33mokc454knfajmztn3gdg5cpzgnjtqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://t6pz3lfor4iiryloxvbcjdweri5wlapz4trgejutgfmjywgmly3tkkad.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: redact
+    name: "Redact"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://neclc36yt4yaa5lv54kh4qbhvjcvuv6nnaurqowkellytpvj3afh4aid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "67%"
+      - url: "http://ursba4dbibo27dtwtgy3l2pc3ekut7helebvmy7ny3b2s3mbzph4qdad.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: settra
+    name: "Settra"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://settra5ldqwgtw5q7z5awbsvlksakyfojuc5slgrz5lvapune4fantqd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "http://26z3gms2rshr2zzedxhw5fbucilmgt2inhmxzmuhteyztpxohoqplgyd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "http://c3u3g7dz2yxkefci3x34jfvfa4gka4iogi4zfjkyxx2c536oqdld4kid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "http://pbxvml6h3wz35qlr5muy2cg5jvjsd4qhjlsztmxj4lqkyohnfdrntqyd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "http://ttfy4zmtiaywfkkmykpxiwtlxkcr5ofvrhqgxxyspgwzbxkc3uze7jid.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: sevyware
+    name: "Sevyware"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://sevykkkuzbxjpkb7gtfxnltn73bm6vaxglxh5xsd55trqqew3xpowwid.onion/index.php"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: shadowbyt3
+    name: "Shadowbyt3$"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://shdwbt3ja2ptjt6poluegas44i35727lgmoqqquoww642x3zyocyhuqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-18"
+        uptime_30d: "29%"
+      - url: "http://shdwbt3ja2ptjt6poluegas44i35727lgmoqqquoww642x3zyocyhuqd.onion/leaks"
+        available: false
+        tor_version: 3
+        last_scrape: "2026-06-18"
+        uptime_30d: "29%"
+
+  # ------------------------------------------------------------------
+  - id: shinyhunters
+    name: "Shinyhunters"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "https://176.120.22.24"
+        available: true
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "https://91.202.233.104"
+        available: true
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+      - url: "https://91.215.85.103"
+        available: true
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: sugar
+    name: "Sugar"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://sugarpanel.space/advauth_ffma"
+        available: false
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: ulose
+    name: "Ulose"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://egm34gsyx65wb6jyqds4esvkskl34barx4robuebjhqpc4dfeavg7fyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "12%"
+
+  # ------------------------------------------------------------------
+  - id: vanhelsing
+    name: "Vanhelsing"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://vanhel4wqo425m7rdjolykd22js3hkrvpwld6iyvpjslj63l5ocaqoqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "http://vanhelln5ly3sw63b5ke25gxvp5rr67wd7rgzezo4mhegm4qpsolbkqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+      - url: "http://vanhelq3jf5afpkwwlcfm32sdblpfkx2cfa4kxaeoabtnxjpu2qnt7id.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "unknown"
+        uptime_30d: "0%"
+
+  # ------------------------------------------------------------------
+  - id: wallstreet
+    name: "Wallstreet"
+    enabled: true
+    source: ransomlook_delta
+    locations:
+      - url: "http://4dwiv37h7hhuhjpvtn72hme4ylcv3qoe65arfc6mbweal7als6ma7pyd.onion"
+        available: true
+        tor_version: 3
+        last_scrape: "2026-06-29"
+        uptime_30d: "100%"
+
+  # ------------------------------------------------------------------
+  - id: zircon
+    name: "Zircon"
+    enabled: false
+    source: ransomlook_delta
+    locations:
+      - url: "http://zircon7g4qp46d3gjhejbgxnqwzebcjqs2wkke5pxeux4rrgvbuoulqd.onion"
+        available: false
+        tor_version: 3
+        last_scrape: "2025-10-30"
+        uptime_30d: "0%"
