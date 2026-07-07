@@ -6,6 +6,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Optional
+from urllib.parse import urljoin
 
 import yaml
 from bs4 import BeautifulSoup
@@ -19,6 +20,15 @@ _DELTA_CONFIG_PATH = Path(__file__).parent / "config" / "ransomware_sites_ransom
 _STORAGE_ROOT = Path(__file__).parent / "raw_storage"
 _HASH_INDEX   = _STORAGE_ROOT / "ransomware_sites_hashes.json"
 _SOURCE_ID    = "ransomware_sites"
+_CARD_CLASS_RE = re.compile(
+    r"(victim|leak|target|company|post|card|entry|item|listing|publication|case)",
+    re.IGNORECASE,
+)
+_CARD_TEXT_RE = re.compile(
+    r"\b(leak|leaked|published|victim|company|download|data|database|status|"
+    r"country|revenue|employees|gb|mb|tb|records?)\b",
+    re.IGNORECASE,
+)
 
 
 def _sha256(text: str) -> str:
@@ -114,13 +124,16 @@ class RansomwareCollector:
         self.tor = TorManager()
         self.seen_hashes = _load_seen_hashes()
 
-    def _to_doc(self, group_name: str, url: str, raw_html: str) -> dict:
+    def _clean_soup(self, raw_html: str) -> BeautifulSoup:
         soup = BeautifulSoup(raw_html, "lxml")
         
         # Remove script and style elements
         for script in soup(["script", "style"]):
             script.decompose()
-            
+        return soup
+
+    def _to_doc(self, group_name: str, url: str, raw_html: str) -> dict:
+        soup = self._clean_soup(raw_html)
         text = soup.get_text(separator="\n", strip=True)
         
         body = (
@@ -153,6 +166,158 @@ class RansomwareCollector:
             "fetched_at":     datetime.now(timezone.utc).isoformat(),
             "crawl_job_id":   "",
         }
+
+    def _candidate_card_elements(self, soup: BeautifulSoup) -> list:
+        candidates = []
+        for tag in soup.find_all(["article", "li", "tr"]):
+            candidates.append(tag)
+
+        for tag in soup.find_all(True):
+            classes = " ".join(tag.get("class", []))
+            marker = " ".join(
+                str(value)
+                for value in (
+                    classes,
+                    tag.get("id", ""),
+                    tag.get("data-testid", ""),
+                    tag.get("role", ""),
+                )
+            )
+            if _CARD_CLASS_RE.search(marker):
+                candidates.append(tag)
+
+        seen = set()
+        unique = []
+        for tag in candidates:
+            ident = id(tag)
+            if ident in seen:
+                continue
+            seen.add(ident)
+            unique.append(tag)
+        return unique
+
+    def _has_card_marker(self, tag) -> bool:
+        classes = " ".join(tag.get("class", []))
+        marker = " ".join(
+            str(value)
+            for value in (
+                classes,
+                tag.get("id", ""),
+                tag.get("data-testid", ""),
+                tag.get("role", ""),
+            )
+        )
+        return bool(_CARD_CLASS_RE.search(marker))
+
+    def _card_title(self, tag, fallback: str) -> str:
+        for selector in ["h1", "h2", "h3", "h4", "a", "strong", "b"]:
+            el = tag.find(selector)
+            if el:
+                title = el.get_text(" ", strip=True)
+                if title:
+                    return title[:255]
+
+        lines = [line.strip() for line in tag.get_text("\n", strip=True).splitlines()]
+        for line in lines:
+            if len(line) >= 3:
+                return line[:255]
+        return fallback[:255]
+
+    def _card_links(self, tag, base_url: str) -> list:
+        links = []
+        seen_urls = set()
+        for a in tag.find_all("a", href=True):
+            absolute = urljoin(base_url, a["href"])
+            if absolute in seen_urls:
+                continue
+            seen_urls.add(absolute)
+            links.append({"url": absolute, "text": a.get_text(" ", strip=True)})
+        return links[:50]
+
+    def _to_leak_doc(
+        self,
+        group_name: str,
+        url: str,
+        card_html: str,
+        card_text: str,
+        title: str,
+        links: list,
+        index: int,
+    ) -> dict:
+        body = (
+            f"Ransomware Group: {group_name}\n"
+            f"URL: {url}\n"
+            f"Leak Title: {title}\n"
+            f"Content:\n{card_text}"
+        )
+        content_hash = _sha256(body)
+        now = datetime.now(timezone.utc).isoformat()
+
+        return {
+            "forum_id":       _SOURCE_ID,
+            "forum_name":     "Ransomware Leak Sites",
+            "title":          title or f"{group_name} Leak",
+            "author":         group_name,
+            "body_preview":   card_text[:500],
+            "full_body_text": card_text,
+            "detected_links": links,
+            "high_risk":      True,
+            "category":       group_name,
+            "timestamp":      now,
+            "thread_url":     links[0]["url"] if links else url,
+            "source_url":     url,
+            "source_type":    "ransomware",
+            "content_hash":   content_hash,
+            "raw_content":    card_html,
+            "fetched_at":     now,
+            "crawl_job_id":   "",
+            "extraction_method": "ransomware_card",
+            "leak_index":     index,
+        }
+
+    def _extract_leak_docs(self, group_name: str, url: str, raw_html: str) -> list:
+        soup = self._clean_soup(raw_html)
+        page_text = soup.get_text("\n", strip=True)
+        if len(page_text) < 80:
+            return []
+
+        accepted = []
+        for tag in self._candidate_card_elements(soup):
+            text = tag.get_text("\n", strip=True)
+            normalized = re.sub(r"\s+", " ", text).strip()
+            if len(normalized) < 40 or len(normalized) > 4000:
+                continue
+            if len(normalized) > len(re.sub(r"\s+", " ", page_text).strip()) * 0.8:
+                continue
+            if tag.name in ("li", "tr") and not self._has_card_marker(tag) and not _CARD_TEXT_RE.search(normalized):
+                continue
+            if not tag.find("a", href=True) and not _CARD_TEXT_RE.search(normalized):
+                continue
+            if any(existing is tag or existing in tag.parents or tag in existing.parents for existing in accepted):
+                continue
+            accepted.append(tag)
+
+        docs = []
+        seen_hashes = set()
+        for index, tag in enumerate(accepted, start=1):
+            text = tag.get_text("\n", strip=True)
+            normalized = re.sub(r"\n{3,}", "\n\n", text).strip()
+            title = self._card_title(tag, f"{group_name} Leak #{index}")
+            links = self._card_links(tag, url)
+            doc = self._to_leak_doc(
+                group_name,
+                url,
+                str(tag),
+                normalized,
+                title,
+                links,
+                index,
+            )
+            if doc["content_hash"] in seen_hashes:
+                continue
+            seen_hashes.add(doc["content_hash"])
+            docs.append(doc)
+        return docs
 
     def run(self, progress_callback: Optional[Callable[[dict], None]] = None) -> dict:
         if not _CONFIG_PATH.exists():
@@ -207,14 +372,23 @@ class RansomwareCollector:
                     resp = self.tor.fetch(url, timeout=self.timeout)
                     if resp and resp.status_code == 200:
                         raw_html = resp.text
-                        doc = self._to_doc(group_name, url, raw_html)
+                        docs = self._extract_leak_docs(group_name, url, raw_html)
+                        if not docs:
+                            docs = [self._to_doc(group_name, url, raw_html)]
                         
-                        found += 1
-                        if doc["content_hash"] not in self.seen_hashes:
-                            _save_doc(doc)
-                            self.seen_hashes.add(doc["content_hash"])
-                            new += 1
-                            logger.info(f"[ransomware_sites] ✓ Saved new content for {group_name}")
+                        found += len(docs)
+                        saved = 0
+                        for doc in docs:
+                            if doc["content_hash"] not in self.seen_hashes:
+                                _save_doc(doc)
+                                self.seen_hashes.add(doc["content_hash"])
+                                new += 1
+                                saved += 1
+
+                        if saved:
+                            logger.info(
+                                f"[ransomware_sites] ✓ Saved {saved}/{len(docs)} new leak document(s) for {group_name}"
+                            )
                         else:
                             logger.info(f"[ransomware_sites] - Content unchanged for {group_name}")
                             
