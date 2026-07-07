@@ -9,9 +9,11 @@ The project combines collectors, deterministic analysis, optional LLM explanatio
 ## What the System Does
 
 - Collects leak signals from configured sources such as ransomware leak sites, paste sources, and forum-like targets.
+- Extracts individual ransomware leak/victim cards when the site markup allows it, with page-dump fallback for non-standard pages.
 - Normalizes and stores collected records in PostgreSQL.
 - Detects credential patterns, leak terminology, companies, domains, evidence signals, and severity indicators.
 - Scores findings with deterministic risk logic.
+- Generates alerts for qualifying suspicious/high-risk findings while suppressing recent duplicates.
 - Exposes findings, alerts, sources, companies, stats, and dashboard data through a FastAPI API.
 - Shows findings in a dashboard for analyst review.
 - Supports optional on-demand LLM explanations for selected findings.
@@ -24,8 +26,9 @@ The project combines collectors, deterministic analysis, optional LLM explanatio
 ```text
 Collectors
   -> raw/processed/failed storage
-  -> parsing and deduplication
+  -> parsing, card extraction, and deduplication
   -> deterministic analysis
+  -> alert generation
   -> PostgreSQL
   -> FastAPI backend
   -> React dashboard
@@ -114,6 +117,7 @@ docker compose logs -f backend
 # Follow collector logs
 docker compose logs -f collector
 
+
 # Apply database migrations inside the backend container
 docker compose exec backend alembic upgrade head
 
@@ -127,18 +131,34 @@ Avoid `docker compose down -v` unless you intentionally want to remove local dat
 
 ## Analysis Pipeline
 
-The analysis layer is primarily deterministic and rule-based.
+The collector and analysis pipeline is primarily deterministic and rule-based.
+
+Collection flow:
+
+1. Scheduled collectors fetch configured sources through Tor or clearnet as appropriate.
+2. Raw JSON documents are written under `raw_storage`.
+3. The ingestion pipeline parses raw documents, writes `LeakRecord` rows, stores `AnalysisResult` rows, and generates alerts when findings qualify.
+4. Successfully processed files move to `processed_storage`; parser/validation failures move to `failed_storage`.
+
+Ransomware collection uses two levels of extraction:
+
+- If victim/leak cards can be identified in the fetched page, each card is saved as its own raw document and later becomes its own finding.
+- If no reliable cards are found, the collector falls back to saving the page as one site dump document.
+
+This keeps non-standard ransomware sites ingestible while allowing card-level tracking for sites with parseable leak listings.
 
 Important parts:
 
 - `analysis/detectors/company_detector.py`
 - `analysis/config/company_profiles.yaml`
-- `analysis/config/generated_company_profiles.yaml`
+- `analysis/config/company_profiles_generated.yaml`
 - `analysis/config/patterns.yaml`
 - `analysis/config/terminology.yaml`
 - `analysis/scorer.py`
 - `analysis/classifier.py`
 - `analysis/llm_enrichment.py`
+- `collectors/ransomware_collector.py`
+- `collectors/ingestion_pipeline.py`
 
 The deterministic layer detects and scores:
 
@@ -168,6 +188,9 @@ Core endpoints:
 |---|---|---|
 | `GET` | `/health` | Backend health check |
 | `GET` | `/stats` | Collection and analysis summary |
+| `GET` | `/stats/overview` | Finding and alert summary |
+| `GET` | `/stats/findings-by-day` | Daily finding counts |
+| `GET` | `/stats/alerts-by-severity` | Alert severity counts |
 | `GET` | `/dashboard/overview` | Dashboard summary, findings, alerts, timeline, sources |
 | `GET` | `/dashboard/findings/{id}` | Finding detail |
 | `PATCH` | `/dashboard/findings/{id}/status` | Update analyst review status |
@@ -274,6 +297,7 @@ curl http://localhost:62001/health
 
 # System stats
 curl http://localhost:62001/stats
+curl http://localhost:62001/stats/overview
 
 # Dashboard API
 curl http://localhost:62001/dashboard/overview
