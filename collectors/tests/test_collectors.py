@@ -37,6 +37,7 @@ from darknet_forum_collector_authenticated import (
     AuthenticatedForumCollector,
 )
 from rate_limiter import RateLimiter, _USER_AGENTS, random_user_agent
+from ransomware_collector import RansomwareCollector
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -554,6 +555,52 @@ class TestParsePostElement(unittest.TestCase):
         collector = self._make_collector()
         soup = BeautifulSoup("<p>no next</p>", "lxml")
         self.assertIsNone(collector._extract_next_url(soup))
+
+
+# ===========================================================================
+# ransomware_collector.py
+# ===========================================================================
+
+class TestRansomwareCollector(unittest.TestCase):
+    def _make_collector(self):
+        collector = RansomwareCollector.__new__(RansomwareCollector)
+        collector.timeout = 45
+        collector.tor = None
+        collector.seen_hashes = set()
+        return collector
+
+    def test_extracts_victim_cards_as_separate_documents(self):
+        html = """
+        <html><body>
+          <div class="victim-card">
+            <h2>ACME Manufacturing</h2>
+            <a href="/victims/acme">Details</a>
+            <p>Published data: 25 GB database and contracts.</p>
+          </div>
+          <div class="victim-card">
+            <h2>Globex Bank</h2>
+            <a href="http://example.onion/globex">Details</a>
+            <p>Status: leaked. Records: 500000 customers.</p>
+          </div>
+        </body></html>
+        """
+        collector = self._make_collector()
+        docs = collector._extract_leak_docs("ExampleGroup", "http://example.onion/", html)
+
+        self.assertEqual(len(docs), 2)
+        self.assertEqual(docs[0]["title"], "ACME Manufacturing")
+        self.assertEqual(docs[1]["title"], "Globex Bank")
+        self.assertEqual(docs[0]["extraction_method"], "ransomware_card")
+        self.assertEqual(docs[0]["detected_links"][0]["url"], "http://example.onion/victims/acme")
+        self.assertNotEqual(docs[0]["content_hash"], docs[1]["content_hash"])
+
+    def test_falls_back_to_site_dump_when_no_cards_match(self):
+        html = "<html><body><h1>Maintenance</h1><p>Click here to enter</p></body></html>"
+        collector = self._make_collector()
+
+        self.assertEqual(collector._extract_leak_docs("ExampleGroup", "http://example.onion/", html), [])
+        doc = collector._to_doc("ExampleGroup", "http://example.onion/", html)
+        self.assertEqual(doc["title"], "ExampleGroup Leak Site Dump")
 
 
 # ===========================================================================

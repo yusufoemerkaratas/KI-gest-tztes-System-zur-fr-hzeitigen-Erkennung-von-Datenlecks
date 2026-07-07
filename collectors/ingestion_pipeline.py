@@ -11,8 +11,10 @@ from dateutil import parser as date_parser
 
 # Add parent directory to sys.path to import backend modules
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "backend"))
 
 from backend.db import SessionLocal
+from backend.alert_generator import generate_alert
 from backend.models import AnalysisResult, LeakRecord, Source, Company
 from analysis.analysis_engine import AnalysisEngine
 from parser import ParserSelector
@@ -214,6 +216,8 @@ def process_file(db, filepath: Path) -> bool:
         )
         db.add(analysis_result)
         db.commit()
+        db.refresh(record)
+        generate_alert(db, record)
         return True
 
     except Exception as e:

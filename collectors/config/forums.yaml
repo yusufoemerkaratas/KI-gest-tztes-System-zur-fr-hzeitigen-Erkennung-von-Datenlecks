@@ -398,7 +398,7 @@ forums:
 
   - id: ramp
     name: "Ramp"
-    enabled: true
+    enabled: false
     base_url: "http://ramp4vydyvqeyxjqub4h2euhve3vj6tzlrtw44jdd4y7fghx5ofj2hqd.onion"
     clearnet_url: "https://ramp.forum"
 

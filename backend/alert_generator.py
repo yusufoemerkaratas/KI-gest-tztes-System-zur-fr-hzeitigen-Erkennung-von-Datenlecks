@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from models import Alert, AnalysisResult, LeakRecord
@@ -20,6 +21,11 @@ def calculate_severity(score: int) -> str | None:
 
 def is_duplicate_within_7_days(db: Session, finding: LeakRecord) -> bool:
     seven_days_ago = datetime.now(timezone.utc) - timedelta(days=7)
+    finding_collected_at = finding.collected_at or datetime.now(timezone.utc)
+    prior_finding_filter = or_(
+        LeakRecord.collected_at < finding_collected_at,
+        (LeakRecord.collected_at == finding_collected_at) & (LeakRecord.id < finding.id),
+    )
 
     # Same content_hash within 7 days
     same_hash = (
@@ -28,6 +34,7 @@ def is_duplicate_within_7_days(db: Session, finding: LeakRecord) -> bool:
             LeakRecord.id != finding.id,
             LeakRecord.content_hash == finding.content_hash,
             LeakRecord.collected_at >= seven_days_ago,
+            prior_finding_filter,
         )
         .first()
     )
@@ -45,6 +52,7 @@ def is_duplicate_within_7_days(db: Session, finding: LeakRecord) -> bool:
                 LeakRecord.id != finding.id,
                 LeakRecord.company_id == finding.company_id,
                 LeakRecord.collected_at >= seven_days_ago,
+                prior_finding_filter,
             )
             .all()
         )
@@ -77,6 +85,14 @@ def should_create_alert(db: Session, finding: LeakRecord) -> bool:
 def generate_alert(db: Session, finding: LeakRecord) -> Alert | None:
     if not should_create_alert(db, finding):
         return None
+
+    existing_alert = (
+        db.query(Alert)
+        .filter(Alert.leak_record_id == finding.id)
+        .first()
+    )
+    if existing_alert is not None:
+        return existing_alert
 
     severity = calculate_severity(finding.risk_score)
     if severity is None:
