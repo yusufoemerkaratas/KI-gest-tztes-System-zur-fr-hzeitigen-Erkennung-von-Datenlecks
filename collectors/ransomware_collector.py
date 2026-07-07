@@ -5,7 +5,7 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import yaml
 from bs4 import BeautifulSoup
@@ -154,7 +154,7 @@ class RansomwareCollector:
             "crawl_job_id":   "",
         }
 
-    def run(self) -> dict:
+    def run(self, progress_callback: Optional[Callable[[dict], None]] = None) -> dict:
         if not _CONFIG_PATH.exists():
             logger.error(f"[ransomware_sites] Config not found: {_CONFIG_PATH}")
             return {"forum_id": _SOURCE_ID, "found": 0, "new": 0}
@@ -173,6 +173,18 @@ class RansomwareCollector:
         
         found = 0
         new = 0
+        errors_persistent = 0
+
+        def emit_progress() -> None:
+            if progress_callback is None:
+                return
+            progress_callback(
+                {
+                    "found": found,
+                    "new": new,
+                    "errors_persistent": errors_persistent,
+                }
+            )
 
         for group in enabled_groups:
             group_name = group.get("name", "Unknown")
@@ -207,6 +219,7 @@ class RansomwareCollector:
                             logger.info(f"[ransomware_sites] - Content unchanged for {group_name}")
                             
                         success = True
+                        emit_progress()
                         break # Successfully fetched one mirror, move to next group
                     else:
                         logger.warning(f"[ransomware_sites] ✗ Failed to fetch {url}")
@@ -214,12 +227,19 @@ class RansomwareCollector:
                     logger.error(f"[ransomware_sites] ✗ Error fetching {url}: {e}")
                     
             if not success:
+                errors_persistent += 1
                 logger.warning(f"[ransomware_sites] ✗ All mirrors failed for {group_name}")
+                emit_progress()
 
         _save_seen_hashes(self.seen_hashes)
         logger.info(f"[ransomware_sites] Run complete — found={found}, new={new}")
         
-        return {"forum_id": _SOURCE_ID, "found": found, "new": new}
+        return {
+            "forum_id": _SOURCE_ID,
+            "found": found,
+            "new": new,
+            "errors_persistent": errors_persistent,
+        }
 
     def close(self) -> None:
         if self.tor:

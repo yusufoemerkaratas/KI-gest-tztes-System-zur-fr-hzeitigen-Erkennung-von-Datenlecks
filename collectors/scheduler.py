@@ -36,7 +36,21 @@ def _upsert_source(db, name: str, url: str) -> Source:
     return s
 
 
-def _run_with_job(db, forum_id: str, source_url: str, run_fn) -> None:
+def _apply_job_progress(db, job: CrawlJob, progress: dict) -> None:
+    found = progress.get("found") or progress.get("documents_found") or 0
+    new = progress.get("new") or progress.get("documents_new") or 0
+
+    job.total_records = found
+    job.inserted_records = new
+    job.duplicate_records = max(0, found - new)
+    job.error_count_transient = progress.get("errors_transient", job.error_count_transient or 0)
+    job.error_count_persistent = progress.get("errors_persistent", job.error_count_persistent or 0)
+    if "average_latency_ms" in progress:
+        job.average_latency_ms = progress.get("average_latency_ms") or 0
+    db.commit()
+
+
+def _run_with_job(db, forum_id: str, source_url: str, run_fn, supports_progress: bool = False) -> None:
     """
     Wrap a collector's run() call with CrawlJob lifecycle tracking.
     Opens a 'running' job, calls run_fn(), then marks it 'completed' or 'failed'.
@@ -54,17 +68,24 @@ def _run_with_job(db, forum_id: str, source_url: str, run_fn) -> None:
     db.commit()
     db.refresh(job)
     try:
-        result = run_fn()
-        if isinstance(result, dict) and "error" not in result:
+        if supports_progress:
+            result = run_fn(progress_callback=lambda progress: _apply_job_progress(db, job, progress))
+        else:
+            result = run_fn()
+        if isinstance(result, int):
+            found = result
+            new = result
+            job.total_records = found
+            job.inserted_records = new
+            job.duplicate_records = 0
+            job.error_count_transient = 0
+            job.error_count_persistent = 0
+            job.average_latency_ms = 0
+            job.status = "completed"
+        elif isinstance(result, dict) and "error" not in result:
             found = result.get("found") or result.get("documents_found") or 0
             new   = result.get("new")   or result.get("documents_new")   or 0
-            job.total_records     = found
-            job.inserted_records  = new
-            job.duplicate_records = max(0, found - new)
-            
-            job.error_count_transient = result.get("errors_transient", 0)
-            job.error_count_persistent = result.get("errors_persistent", 0)
-            job.average_latency_ms = result.get("average_latency_ms", 0)
+            _apply_job_progress(db, job, result)
 
             # Alert if success rate (inserted/found) is too low and we found a significant number of records
             if found > 10 and (new / found) < 0.10:
@@ -83,6 +104,26 @@ def _run_with_job(db, forum_id: str, source_url: str, run_fn) -> None:
     finally:
         job.finished_at = datetime.now(timezone.utc)
         db.commit()
+
+
+def mark_orphaned_running_jobs() -> None:
+    db = SessionLocal()
+    try:
+        orphaned = db.query(CrawlJob).filter(CrawlJob.status == "running").all()
+        if not orphaned:
+            return
+
+        now = datetime.now(timezone.utc)
+        for crawl_job in orphaned:
+            crawl_job.status = "failed"
+            crawl_job.finished_at = crawl_job.finished_at or now
+        db.commit()
+        logger.warning("Marked %s orphaned running crawl job(s) as failed after collector startup.", len(orphaned))
+    except Exception as e:
+        logger.error(f"Could not mark orphaned crawl jobs: {e}")
+        db.rollback()
+    finally:
+        db.close()
 
 
 def _make_collector(forum_cfg: dict, defaults: dict):
@@ -145,6 +186,7 @@ def job():
                 "ransomware_sites",
                 "ransomware_sites.yaml",
                 rc.run,
+                supports_progress=True,
             )
             rc.close()
         except Exception as e:
@@ -201,7 +243,10 @@ def check_db_for_jobs():
                 collector = _make_collector(forum_cfg, defaults)
 
             try:
-                collector.run()
+                if source.name == "ransomware_sites":
+                    collector.run(progress_callback=lambda progress, job=cj: _apply_job_progress(db, job, progress))
+                else:
+                    collector.run()
                 cj.status = "completed"
             except Exception as e:
                 logger.error(f"[{source.name}] API triggered collector error: {e}")
@@ -221,6 +266,7 @@ def check_db_for_jobs():
 
 def start_scheduler():
     logger.info("Scheduler started. First run immediately, then every 3 hours.")
+    mark_orphaned_running_jobs()
     job()
     schedule.every(3).hours.do(job)
     while True:
